@@ -1,0 +1,309 @@
+<title>Ескізи арен «Критичний ризик»</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: аркуш level-дизайнера — сітка міліметрівки, три мапи-ескізи поруч, під ними порівняння, вибір, тест */
+:root{
+  --paper:#f3f5f7; --sheet:#ffffff; --grid:#dde3ea;
+  --ink:#1d2733; --ink-soft:#5a6878; --line:#c9d2dc;
+  --danger:#d6453d; --risk:#e39a1c; --safe:#2f8f6b; --accent:#2f5fd0;
+  --f-display:"Unbounded","Segoe UI",system-ui,sans-serif;
+  --f-body:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;
+  --f-mono:"IBM Plex Mono",Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --paper:#111821; --sheet:#17202b; --grid:#223041;
+  --ink:#e4eaf1; --ink-soft:#97a6b7; --line:#33445a;
+  --danger:#ff6b61; --risk:#f4b545; --safe:#4fc79a; --accent:#7aa2ff; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#111821; --sheet:#17202b; --grid:#223041;
+  --ink:#e4eaf1; --ink-soft:#97a6b7; --line:#33445a;
+  --danger:#ff6b61; --risk:#f4b545; --safe:#4fc79a; --accent:#7aa2ff; color-scheme:dark}
+
+body{background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.55;
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:24px 24px}
+.wrap{max-width:1180px;margin:0 auto;padding-block:40px 64px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  display:grid;gap:40px}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;line-height:1.2}
+h1{font-size:clamp(1.6rem,3.6vw,2.4rem);font-weight:700}
+h2{font-size:1.25rem;font-weight:700}
+h3{font-size:1rem;font-weight:500}
+p{margin:0;max-width:68ch}
+.eyebrow{font-family:var(--f-mono);font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft)}
+header{display:grid;gap:10px}
+section{display:grid;gap:18px}
+.sheet{background:var(--sheet);border:1px solid var(--line);border-radius:6px;padding:20px}
+
+.maps{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:20px}
+.map{display:grid;gap:12px;align-content:start;min-width:0}
+.map header{gap:4px}
+.map svg{width:100%;height:auto;display:block;background:var(--sheet)}
+.map ul{margin:0;padding-left:18px;display:grid;gap:4px;font-size:.92rem}
+.tag{display:inline-block;font-family:var(--f-mono);font-size:.72rem;padding:2px 8px;border-radius:3px;border:1px solid var(--line);color:var(--ink-soft)}
+.tag.win{border-color:var(--safe);color:var(--safe);font-weight:500}
+.map.chosen{outline:2px solid var(--safe);outline-offset:-1px}
+
+/* svg */
+.s-floor{fill:var(--sheet)}
+.s-wall{fill:none;stroke:var(--ink);stroke-width:3}
+.s-block{fill:var(--ink)}
+.s-low{fill:var(--ink-soft)}
+.s-hatch{fill:url(#hatch)}
+.s-hatch-line{stroke:var(--danger);stroke-width:1.2}
+.s-pit{fill:url(#hatch);stroke:var(--danger);stroke-width:1.5}
+.s-shrink{fill:none;stroke:var(--danger);stroke-width:1.2;stroke-dasharray:5 4}
+.s-player{fill:var(--accent)}
+.s-enemy{fill:var(--danger)}
+.s-archer{fill:none;stroke:var(--danger);stroke-width:2}
+.s-path{fill:none;stroke:var(--accent);stroke-width:1.8;stroke-dasharray:6 4}
+.s-shot{fill:none;stroke:var(--risk);stroke-width:1.6}
+.s-cover{fill:var(--safe);opacity:.16}
+.s-label{font-family:var(--f-mono);font-size:10.5px;fill:var(--ink-soft)}
+.s-label.strong{fill:var(--ink);font-weight:500}
+.s-gap{stroke:var(--sheet);stroke-width:5}
+.s-arrowhead{fill:var(--accent)}
+.s-arrowhead.risk{fill:var(--risk)}
+
+.legend{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:.85rem;color:var(--ink-soft)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend svg{width:18px;height:18px}
+
+.tbl-wrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:640px;font-size:.92rem}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--f-mono);font-weight:500;font-size:.78rem;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-soft)}
+td.score{font-family:var(--f-mono);white-space:nowrap;font-variant-numeric:tabular-nums}
+.good{color:var(--safe)} .bad{color:var(--danger)} .mid{color:var(--risk)}
+th.chosen-col,td.chosen-col{background:color-mix(in srgb,var(--safe) 9%,transparent)}
+
+.answer{display:grid;gap:12px}
+.answer p+p{margin-top:2px}
+.callout{border-left:3px solid var(--risk);padding:10px 14px;background:color-mix(in srgb,var(--risk) 10%,transparent);font-size:.92rem;max-width:80ch}
+ol.steps{margin:0;padding-left:20px;display:grid;gap:6px;max-width:80ch}
+.fill td{color:var(--ink-soft);font-style:italic}
+code{font-family:var(--f-mono);font-size:.88em}
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="8" class="s-hatch-line"/>
+    </pattern>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" class="s-arrowhead"/>
+    </marker>
+    <marker id="arr-risk" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" class="s-arrowhead risk"/>
+    </marker>
+  </defs>
+</svg>
+
+<div class="wrap">
+
+<header>
+  <span class="eyebrow">Арена-роуглайт · вид зверху · 3 арени → бос · ~5 хв на забіг</span>
+  <h1>Ескізи компонування арен</h1>
+  <p>Ядро гри: ухилення впритул до удару ворога або бій на низькому HP дає сильнішу контратаку. Нижче три варіанти арени (top-down blockout, масштаб ≈ 1280×720 px ігрового світу) і те, як у кожному працює цикл «телеграф → ривок впритул → критична контратака».</p>
+</header>
+
+<div class="legend sheet" aria-label="Легенда">
+  <span><svg viewBox="0 0 18 18"><circle cx="9" cy="9" r="6" class="s-player"/></svg>Гравець (старт)</span>
+  <span><svg viewBox="0 0 18 18"><path d="M9 2 L16 15 L2 15 z" class="s-enemy"/></svg>Спавн ворогів</span>
+  <span><svg viewBox="0 0 18 18"><rect x="3" y="3" width="12" height="12" class="s-archer"/></svg>Позиція лучника</span>
+  <span><svg viewBox="0 0 18 18"><rect x="2" y="2" width="14" height="14" class="s-block"/></svg>Колона (блокує рух і стріли)</span>
+  <span><svg viewBox="0 0 18 18"><rect x="2" y="6" width="14" height="6" class="s-low"/></svg>Низька стінка (блокує рух, не стріли)</span>
+  <span><svg viewBox="0 0 18 18"><rect x="1" y="1" width="16" height="16" class="s-pit"/></svg>Яма / лава</span>
+  <span><svg viewBox="0 0 18 18"><path d="M2 14 L16 4" class="s-path"/></svg>Ривок гравця</span>
+  <span><svg viewBox="0 0 18 18"><path d="M2 9 L16 9" class="s-shot"/></svg>Лінія пострілу</span>
+</div>
+
+<section>
+  <h2>Ескізи: 3 варіанти</h2>
+  <div class="maps">
+
+    <!-- A -->
+    <article class="map sheet">
+      <header>
+        <span class="eyebrow">Варіант A</span>
+        <h3>«Кільце» — відкрита кругла арена</h3>
+      </header>
+      <svg viewBox="0 0 420 300" role="img" aria-label="Кругла арена без перешкод, чотири точки спавну по краях, гравець у центрі">
+        <circle cx="210" cy="150" r="128" class="s-floor"/>
+        <circle cx="210" cy="150" r="128" class="s-wall"/>
+        <path d="M200 22 L210 4 L220 22 z" class="s-enemy" transform="translate(0,14)"/>
+        <path d="M200 22 L210 4 L220 22 z" class="s-enemy" transform="translate(0,262) rotate(180 210 13)"/>
+        <path d="M200 22 L210 4 L220 22 z" class="s-enemy" transform="rotate(-90 210 150) translate(0,14)"/>
+        <path d="M200 22 L210 4 L220 22 z" class="s-enemy" transform="rotate(90 210 150) translate(0,14)"/>
+        <rect x="282" y="66" width="12" height="12" class="s-archer"/>
+        <rect x="118" y="214" width="12" height="12" class="s-archer"/>
+        <rect x="290" y="210" width="12" height="12" class="s-archer"/>
+        <path d="M284 78 L220 142" class="s-shot" marker-end="url(#arr-risk)"/>
+        <path d="M130 216 L200 158" class="s-shot" marker-end="url(#arr-risk)"/>
+        <path d="M290 214 L222 160" class="s-shot" marker-end="url(#arr-risk)"/>
+        <circle cx="210" cy="150" r="8" class="s-player"/>
+        <path d="M206 160 Q180 200 160 176" class="s-path" marker-end="url(#arr)"/>
+        <text x="8" y="18" class="s-label strong">⌀ ~640 px, укриттів 0</text>
+        <text x="8" y="290" class="s-label">стріли з 3 боків одночасно</text>
+        <text x="300" y="290" class="s-label">ворогам ніде застрягти</text>
+      </svg>
+      <ul>
+        <li>Чистий скіл: нічого не заважає читати телеграфи.</li>
+        <li>Лучники стріляють з усіх боків, гравець весь час відступає і рідко йде у контратаку.</li>
+        <li>Кожна арена виглядає однаково, бо рельєфу немає.</li>
+      </ul>
+    </article>
+
+    <!-- B -->
+    <article class="map sheet chosen">
+      <header>
+        <span class="eyebrow">Варіант B · <span class="tag win">обрано для арен 1–3</span></span>
+        <h3>«Колонада» — прямокутник із колонами</h3>
+      </header>
+      <svg viewBox="0 0 420 300" role="img" aria-label="Прямокутна арена з чотирма колонами, низькою стінкою в центрі і трьома воротами спавну">
+        <rect x="20" y="20" width="380" height="260" class="s-floor"/>
+        <rect x="20" y="20" width="380" height="260" class="s-wall"/>
+        <!-- gates -->
+        <line x1="190" y1="20" x2="230" y2="20" class="s-gap"/>
+        <line x1="20" y1="130" x2="20" y2="170" class="s-gap"/>
+        <line x1="400" y1="130" x2="400" y2="170" class="s-gap"/>
+        <path d="M200 8 L210 26 L220 8 z" class="s-enemy"/>
+        <path d="M8 140 L26 150 L8 160 z" class="s-enemy"/>
+        <path d="M412 140 L394 150 L412 160 z" class="s-enemy"/>
+        <!-- cover zones -->
+        <rect x="86" y="96" width="56" height="40" class="s-cover"/>
+        <!-- pillars -->
+        <rect x="100" y="78" width="28" height="28" class="s-block"/>
+        <rect x="292" y="78" width="28" height="28" class="s-block"/>
+        <rect x="100" y="196" width="28" height="28" class="s-block"/>
+        <rect x="292" y="196" width="28" height="28" class="s-block"/>
+        <rect x="182" y="146" width="56" height="9" class="s-low"/>
+        <!-- archers -->
+        <rect x="300" y="44" width="12" height="12" class="s-archer"/>
+        <rect x="348" y="236" width="12" height="12" class="s-archer"/>
+        <path d="M304 58 L136 112" class="s-shot"/>
+        <text x="138" y="124" class="s-label">✕ стріла в колону</text>
+        <!-- player -->
+        <circle cx="210" cy="252" r="8" class="s-player"/>
+        <path d="M216 246 Q280 220 286 176" class="s-path" marker-end="url(#arr)"/>
+        <path d="M200 246 Q150 230 140 196" class="s-path" marker-end="url(#arr)"/>
+        <text x="230" y="194" class="s-label strong">ривок впритул</text>
+        <text x="232" y="206" class="s-label">повз Brute → крит</text>
+        <text x="28" y="272" class="s-label">укриття = безпечно, але без криту</text>
+        <text x="28" y="36" class="s-label strong">1280×720, 3 ворота</text>
+      </svg>
+      <ul>
+        <li>Колони дають укриття від лучників, але за ними контратака слабка. Сила з'являється тільки на відкритій ділянці.</li>
+        <li>Проходи між колонами звужують підхід ворогів, тому ухилення впритул трапляються частіше.</li>
+        <li>Розставляючи колони по-різному, легко зробити 3 різні арени.</li>
+      </ul>
+    </article>
+
+    <!-- C -->
+    <article class="map sheet">
+      <header>
+        <span class="eyebrow">Варіант C</span>
+        <h3>«Острів» — арена, що стискається</h3>
+      </header>
+      <svg viewBox="0 0 420 300" role="img" aria-label="Арена, оточена лавою, безпечна зона стискається з кожною хвилею, у центрі яма">
+        <rect x="20" y="20" width="380" height="260" class="s-hatch"/>
+        <rect x="20" y="20" width="380" height="260" class="s-wall"/>
+        <rect x="48" y="40" width="324" height="220" rx="10" class="s-floor"/>
+        <rect x="48" y="40" width="324" height="220" rx="10" class="s-shrink"/>
+        <rect x="88" y="68" width="244" height="164" rx="10" class="s-shrink"/>
+        <rect x="126" y="94" width="168" height="112" rx="10" class="s-shrink"/>
+        <circle cx="210" cy="150" r="22" class="s-pit"/>
+        <text x="54" y="56" class="s-label">хвиля 1</text>
+        <text x="94" y="84" class="s-label">хвиля 2</text>
+        <text x="132" y="110" class="s-label">хвиля 3</text>
+        <path d="M60 248 L74 230 L46 230 z" class="s-enemy"/>
+        <path d="M360 248 L374 230 L346 230 z" class="s-enemy"/>
+        <path d="M360 52 L374 70 L346 70 z" class="s-enemy"/>
+        <circle cx="170" cy="186" r="8" class="s-player"/>
+        <path d="M178 184 Q206 190 216 170" class="s-path" marker-end="url(#arr)"/>
+        <text x="222" y="190" class="s-label strong">ривок у яму?</text>
+        <text x="8" y="16" class="s-label strong">лава по краю, зона −30% за хвилю</text>
+        <text x="8" y="294" class="s-label">смерть від середовища, а не від ворога</text>
+      </svg>
+      <ul>
+        <li>Тиск росте сам: на третій хвилі бій іде впритул, ризик максимальний.</li>
+        <li>Ривок поруч із ямою чи лавою вбиває гравця, і це відчувається як смерть від мапи, а не від помилки в таймінгу.</li>
+        <li>Найдорожчий у blockout: таймер зони, шкода від лави, ями.</li>
+      </ul>
+    </article>
+  </div>
+</section>
+
+<section>
+  <h2>Порівняння: як цикл працює в кожному компонуванні</h2>
+  <div class="tbl-wrap sheet">
+    <table>
+      <thead>
+        <tr><th>Критерій</th><th>A · Кільце</th><th class="chosen-col">B · Колонада</th><th>C · Острів</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Читабельність телеграфів атак</td>
+          <td class="score good">висока</td><td class="score good chosen-col">висока</td><td class="score mid">середня (лава відволікає)</td></tr>
+        <tr><td>Як часто виникає ухилення впритул</td>
+          <td class="score mid">рідко, гравець тікає</td><td class="score good chosen-col">часто, у проходах</td><td class="score good">дуже часто на 3-й хвилі</td></tr>
+        <tr><td>Вибір «безпечно чи ризиковано»</td>
+          <td class="score bad">немає, скрізь однаково</td><td class="score good chosen-col">є: укриття або відкрита ділянка</td><td class="score bad">немає, ризик вимушений</td></tr>
+        <tr><td>Протидія лучнику</td>
+          <td class="score bad">тільки ривок до нього</td><td class="score good chosen-col">укриття або обхід колони</td><td class="score mid">ривок через зону</td></tr>
+        <tr><td>Чесність смертей (концепт: «тільки скіл»)</td>
+          <td class="score good">так</td><td class="score good chosen-col">так</td><td class="score bad">ні, смерть від середовища</td></tr>
+        <tr><td>Різноманітність 3 арен</td>
+          <td class="score bad">низька</td><td class="score good chosen-col">висока (розстановка колон)</td><td class="score mid">середня</td></tr>
+        <tr><td>Вартість blockout у Phaser</td>
+          <td class="score good">мінімальна</td><td class="score good chosen-col">низька (статичні тіла)</td><td class="score bad">висока</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="answer">
+  <h2>Який варіант обрали і чому</h2>
+  <div class="sheet answer">
+    <p><strong>Обрали B «Колонада» для арен 1–3 і A «Кільце» для арени боса.</strong></p>
+    <p>Головна механіка — «ризик дає силу». Вона працює тільки тоді, коли в гравця є безпечна альтернатива, від якої він сам відмовляється. У B колони дають цей вибір: за колоною безпечно від стріл, але критичну контратаку там не заробиш. Сила з'являється, коли гравець виходить на відкриту ділянку і ухиляється від Brute чи Grunt впритул. У проходах між колонами вороги підходять по одному, тому таке ухилення трапляється частіше і його легше прочитати.</p>
+    <p>У A вибору немає. Лучники тиснуть з усіх боків, і гравець весь час тікає замість контратакувати, тож цикл «ухилення → крит» майже не запускається. Проте для боса відкрите коло підходить: одна ціль, великі телеграфи, ніщо не закриває огляд.</p>
+    <p>C підсилює ризик найсильніше, але робить його вимушеним, а частину смертей перекладає на мапу (лава, яма). Це суперечить концепту «перемога залежить тільки від скілу, чесні таймінги». До того ж C найдорожчий у реалізації.</p>
+  </div>
+</section>
+
+<section>
+  <h2>Швидкий тест</h2>
+  <div class="sheet answer">
+    <div class="callout">Цю частину треба провести з живими людьми. Нижче план тесту і порожня таблиця. Записуйте факти («за 2 хв ні разу не вийшов з-за колони»), а не оцінки («було складно»).</div>
+    <h3>Як провести (паперовий прототип, 10–15 хв)</h3>
+    <ol class="steps">
+      <li>Роздрукуйте ескізи A і B або намалюйте їх на аркуші в клітинку. Гравець — фішка, вороги — монетки.</li>
+      <li>Ви граєте за ворогів: кожен хід лучник «стріляє» по прямій, Brute телеграфує удар на 1 хід раніше (кладіть поруч червону смужку).</li>
+      <li>Тестувальник за хід рухається на 1 клітинку або робить ривок на 3 клітинки. Ухилення в сусідню з ударом клітинку зараховується як «впритул» і дає крит ×2.</li>
+      <li>По 3 хвилини на кожну арену. Рахуйте: кількість ухилень впритул, ходів за колоною, отриманих стріл, і чи дійшов гравець до кінця хвилі.</li>
+      <li>Наприкінці спитайте одне: «Коли ти отримав крит, ти розумів, за що?»</li>
+    </ol>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Хто тестував</th><th>Арена</th><th>Що спостерігали (факт)</th><th>Що змінили після тесту</th></tr></thead>
+        <tbody class="fill">
+          <tr><td>Ім'я, наприклад одногрупник</td><td>A</td><td>напр.: «ухилень впритул: _, отримано стріл: _»</td><td>—</td></tr>
+          <tr><td>…</td><td>B</td><td>напр.: «ходів за колоною: _ з _»</td><td>напр.: посунули колони ближче до центру</td></tr>
+          <tr><td>…</td><td>B</td><td>…</td><td>…</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>На що звернути увагу: якщо в B тестувальник більшу частину часу сидить за колоною, укриття надто сильне. Тоді зменште колони або додайте лучника, який заходить збоку.</p>
+  </div>
+</section>
+
+<section>
+  <h2>Прототип або blockout</h2>
+  <div class="sheet answer">
+    <p>Поки немає. Наступний крок — blockout арени B у Phaser 3 за ТЗ із <code>da.txt</code>: колони як статичні тіла Arcade Physics, сірі прямокутники замість графіки, один тип ворога. Після цього тут з'явиться посилання на GitHub Pages або відео до 1 хвилини.</p>
+  </div>
+</section>
+
+</div>

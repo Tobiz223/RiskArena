@@ -1,0 +1,16 @@
+КРИТИЧНИЙ РИЗИК — джерела та ліцензії
+
+АНАЛОГИ (для порівняння)
+- Hades — Supergiant Games, 2020. https://www.supergiantgames.com/games/hades/
+- Enter the Gungeon — Dodge Roll, 2016. https://enterthegungeon.com/
+- Hyper Light Drifter — Heart Machine, 2016. https://heartmachine.com/
+- Bayonetta (механіка Witch Time) — PlatinumGames, 2009.
+
+АССЕТИ (заплановано для реалізації)
+- Kenney — Tiny Dungeon (CC0, Creative Commons Zero). https://kenney.nl/assets/tiny-dungeon
+  Дзеркало: https://opengameart.org/content/tiny-dungeon
+- Шрифт Press Start 2P — CodeMan38 (SIL Open Font License). https://fonts.google.com/specimen/Press+Start+2P
+- Шрифт Pixelify Sans (SIL Open Font License). https://fonts.google.com/specimen/Pixelify+Sans
+
+ІНСТРУМЕНТИ
+- Unity 6 (Personal) — рушій для Частини 2.

@@ -1,0 +1,7 @@
+# Unity: не змінювати переноси рядків, бінарні файли не порівнювати як текст
+* -text
+*.png binary
+*.ttf binary
+*.unity merge=unityyamlmerge
+*.prefab merge=unityyamlmerge
+*.asset merge=unityyamlmerge

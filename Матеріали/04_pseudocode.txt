@@ -1,0 +1,37 @@
+КРИТИЧНИЙ РИЗИК — псевдокод механіки ризику
+
+// Константи (стартові значення)
+PERFECT = 60          // ризик за ривок крізь активний удар
+GRAZE_MIN = 15        // ризик за ривок на краю зони
+GRAZE_MAX = 35        // ризик за ривок впритул до зони
+GRAZE = 0.45          // відстань «впритул», у юнітах (45 px)
+RISK_SCALE = 1.5      // 100 ризику => ×2.5 шкоди
+LOW_HP_BONUS = 0.8    // 0 HP => ×1.8 шкоди
+CRIT_AT = 1.5         // з якого множника удар — крит
+
+// Ворог атакує
+on EnemyAttack(zone, tele):
+    showTelegraph(zone, tele)        // зона заповнюється до моменту удару
+    wait(tele)
+    for frame in activeWindow:
+        d = distance(player, zone)   // від'ємна — гравець всередині
+        if d < 0:
+            if player.dashInvulnerable:
+                risk += PERFECT                      // «ІДЕАЛЬНО»
+            else:
+                player.hp -= zone.damage
+        elif player.dashedRecently and d < GRAZE:
+            risk += lerp(GRAZE_MIN, GRAZE_MAX, 1 - d / GRAZE)   // «ВПРИТУЛ»
+        risk = min(risk, 100)
+
+// Гравець б'є
+on PlayerHit(enemy):
+    m = (1 + risk / 100 * RISK_SCALE) * (1 + (1 - hp / maxHp) * LOW_HP_BONUS)
+    enemy.hp -= baseDamage * m
+    if m >= CRIT_AT:
+        critEffects()                // хітстоп, тремтіння камери, звук
+    risk = 0
+
+// Кожен кадр
+if timeSinceLastDodge > 2.5:
+    risk = max(0, risk - 12 * dt)
